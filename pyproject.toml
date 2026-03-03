@@ -1,0 +1,12 @@
+[project]
+name = "telegram-watcher"
+version = "0.1.0"
+description = "Telegram forum message collector with FastAPI web viewer"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.115.8",
+    "python-dotenv>=1.0.0",
+    "telethon>=1.38.1",
+    "uvicorn>=0.34.0",
+]

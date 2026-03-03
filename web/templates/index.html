@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Telegram Messages Viewer</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <style>
+        .filter-box { padding: 20px; background: #f5f5f5; margin-bottom: 20px; }
+        .message { padding: 15px; border-bottom: 1px solid #eee; }
+        .timestamp { color: #666; font-size: 0.9em; }
+        .topic { color: #2c5d8a; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="filter-box">
+        <input type="text" id="sender" placeholder="Sender name">
+        <input type="text" id="topic" placeholder="Topic">
+        <input type="text" id="search" placeholder="Search messages">
+        <button onclick="loadMessages()">Filter</button>
+    </div>
+    <div id="messages"></div>
+
+    <script>
+        function loadMessages() {
+            const params = {
+                sender: document.getElementById('sender').value,
+                topic: document.getElementById('topic').value,
+                search: document.getElementById('search').value
+            };
+
+            axios.get('/messages', { params })
+                .then(response => {
+                    const html = response.data.map(msg => `
+                        <div class="message">
+                            <div class="header">
+                                <span class="sender">${msg.sender_name}</span>
+                                ${msg.topic_name ? `<span class="topic">#${msg.topic_name}</span>` : ''}
+                                <span class="timestamp">${new Date(msg.timestamp).toLocaleString()}</span>
+                            </div>
+                            <div class="text">${msg.message_text}</div>
+                        </div>
+                    `).join('');
+                    document.getElementById('messages').innerHTML = html;
+                });
+        }
+
+        // Load initial messages
+        loadMessages();
+    </script>
+</body>
+</html>
